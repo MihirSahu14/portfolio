@@ -160,6 +160,17 @@ export const featuredGames: FeatureCard[] = [
 export const experienceItems: TimelineItem[] = [
   {
     title: "AI Engineer",
+    org: "Budgetwise AI (Reel Talk)",
+    location: "San Francisco, CA",
+    period: "Oct 2026 - Present",
+    bullets: [
+      "Built the AI quiz feature end to end for a production Next.js, React and Node.js app serving 100+ users: 10 levels of Gemini-written movie questions personalized to each player's watch history and genres, scored on the server.",
+      "Designed a self-refilling, fact-checked question pool with an hourly generation job, strict output validation and admin review of AI-written questions, so players never wait on a live LLM call.",
+      "Shipped 8 AI personas that post and reply in trending discussions, guarded by moderation and a daily LLM spend cap; backed both features with a live question-quality eval and 120+ tests run in CI on every pull request.",
+    ],
+  },
+  {
+    title: "AI Engineer",
     org: "allNeurons",
     location: "Santa Clara, CA",
     period: "Sep 2026 - Oct 2026",
