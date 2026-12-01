@@ -16,16 +16,16 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "0 96px",
-          background: "linear-gradient(180deg, #1a2542 0%, #0b1020 100%)",
-          color: "#f3f1e8",
+          background: "#0d0d0d",
+          color: "#e8e6e1",
           fontFamily: "monospace",
         }}
       >
-        <div style={{ fontSize: 28, letterSpacing: 8, color: "#ffd261" }}>PLAYER ONE</div>
-        <div style={{ fontSize: 112, marginTop: 24 }}>MIHIR SAHU</div>
-        <div style={{ fontSize: 44, marginTop: 16, color: "#ffd261" }}>AI Engineer · San Francisco</div>
-        <div style={{ fontSize: 30, marginTop: 40, color: "#b4bccd" }}>
-          LLM agents, MCP tooling, evals, full-stack AI products, games
+        <div style={{ fontSize: 28, color: "#8a8780" }}>~/mihir</div>
+        <div style={{ fontSize: 112, marginTop: 24 }}>mihir sahu</div>
+        <div style={{ fontSize: 44, marginTop: 16, color: "#ffcc66" }}>building ai agents and game worlds</div>
+        <div style={{ fontSize: 30, marginTop: 40, color: "#8a8780" }}>
+          AI engineer · San Francisco
         </div>
       </div>
     ),

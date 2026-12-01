@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, Press_Start_2P } from "next/font/google";
 import "./globals.css";
+
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-mono" });
+// only used for canvas text in the cat easter egg
+const pixel = Press_Start_2P({ subsets: ["latin"], weight: "400", variable: "--font-pixel" });
 
 const title = "Mihir Sahu | AI Engineer";
 const description =
@@ -16,8 +21,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0b1020" },
-    { media: "(prefers-color-scheme: light)", color: "#b9d9f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0d0d" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f3ec" },
   ],
 };
 
@@ -30,17 +35,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      data-theme="dark"
-      data-scroll-behavior="smooth"
-      className="h-full scroll-smooth"
-      suppressHydrationWarning
-    >
+    <html lang="en" data-theme="dark" className={`${mono.variable} ${pixel.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

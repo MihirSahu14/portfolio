@@ -1,43 +1,25 @@
-import Link from "next/link";
-import { Section } from "@/components/section";
+import type { Metadata } from "next";
 import { SiteShell } from "@/components/site-shell";
+
+export const metadata: Metadata = { title: "Resume | Mihir Sahu" };
 
 const resumePdf = "/Mihir_Sahu_Resume.pdf";
 
-export default function ResumePage() {
+export default function Resume() {
   return (
-    <SiteShell scene="scene-about">
-      <Section title="Resume" kicker="Character Sheet">
-        <div className="mb-6 flex flex-wrap gap-3">
-          <Link className="pixel-nav" href="/">
-            ← HOME
-          </Link>
-          <a className="pixel-button" href={resumePdf} download>
-            DOWNLOAD PDF
-          </a>
-          <a className="pixel-button" href={resumePdf} target="_blank" rel="noreferrer">
-            OPEN PDF
-          </a>
-          <a className="pixel-button" href="mailto:mihirs1410@gmail.com">
-            EMAIL ME
-          </a>
-        </div>
-        {/* ponytail: phone browsers can't embed PDFs, so they get the OPEN PDF button only */}
-        <object
-          className="hidden h-[78vh] min-h-[36rem] w-full border-4 border-[var(--border)] bg-white shadow-[6px_6px_0_0_var(--shadow)] md:block"
-          data={resumePdf}
-          type="application/pdf"
-        >
-          <div className="pixel-card">
-            <p className="text-base leading-8 text-[var(--muted)]">
-              Your browser cannot show the PDF preview here.
-            </p>
-            <a className="pixel-button mt-4" href={resumePdf} download>
-              DOWNLOAD PDF
-            </a>
-          </div>
-        </object>
-      </Section>
+    <SiteShell>
+      <h1 className="page">resume</h1>
+      <p className="hint" style={{ marginTop: 10, marginBottom: 18 }}>
+        <a href={resumePdf} download>
+          download pdf ↓
+        </a>
+        {/* ponytail: phone browsers can't show PDFs inline, so this link is their way in */}
+        {" · "}
+        <a href={resumePdf} target="_blank" rel="noreferrer">
+          open in a new tab ↗
+        </a>
+      </p>
+      <iframe className="resume-view" src={`${resumePdf}#navpanes=0&view=FitH`} title="Mihir Sahu resume" />
     </SiteShell>
   );
 }

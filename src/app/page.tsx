@@ -1,127 +1,88 @@
 import Link from "next/link";
-import { FeatureCard } from "@/components/feature-card";
-import { Section } from "@/components/section";
+import { HomeEggs } from "@/components/home-eggs";
+import { RetroCanvas } from "@/components/retro-canvas";
 import { SiteShell } from "@/components/site-shell";
-import { experienceItems, featuredGames, featuredProjects, githubPath, skills } from "@/data/site";
+import { githubPath } from "@/data/site";
 
-// ponytail: swap for your Calendly URL once you have one
-const contactHref = "mailto:mihirs1410@gmail.com";
-
-const inlineLink = "text-[var(--accent-text)] underline underline-offset-4";
-
-// Brand marks, drawn inside pixel-button squares so they read as clickable.
-const linkedinPath =
-  "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 4.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z";
-
-const socialIcons = [
-  { label: "GitHub", href: "https://github.com/MihirSahu14", path: githubPath, viewBox: "0 0 16 16" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/msahu14", path: linkedinPath, viewBox: "0 0 24 24" },
+const index = [
+  { href: "/about", n: "i", t: "about", d: "who i am · skills" },
+  { href: "/work", n: "ii", t: "work", d: "reel talk · allneurons · capital one" },
+  { href: "/projects", n: "iii", t: "projects", d: "intern · gamegold · shopaholics" },
+  { href: "/games", n: "iv", t: "games", d: "haunt · veil · 6 in a day" },
+  { href: "/resume", n: "v", t: "resume", d: "view · download" },
 ];
+const konami = ["↑", "↑", "↓", "↓", "←", "→", "←", "→", "B", "A"];
 
-const skillRows: [string, string[]][] = [
-  ["AI", skills.ai],
-  ["Languages", skills.languages],
-  ["Frameworks", skills.frameworks],
-  ["Tools", skills.tools],
-  ["Game Dev", skills.gameDev],
+const mailPath =
+  "M1.5 3h13a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5Zm.5 1.7v7.3h12V4.7L8 8.9 2 4.7ZM2.9 4 8 7.6 13.1 4H2.9Z";
+const linkedinPath =
+  "M13.6 0H2.4A2.4 2.4 0 0 0 0 2.4v11.2A2.4 2.4 0 0 0 2.4 16h11.2a2.4 2.4 0 0 0 2.4-2.4V2.4A2.4 2.4 0 0 0 13.6 0ZM4.9 13.3H2.6V6h2.3v7.3ZM3.7 5a1.3 1.3 0 1 1 0-2.7 1.3 1.3 0 0 1 0 2.7Zm9.6 8.3H11V9.7c0-.9 0-2-1.2-2s-1.4.9-1.4 1.9v3.7H6.1V6h2.2v1h.1c.3-.6 1.1-1.2 2.2-1.2 2.4 0 2.8 1.6 2.8 3.6v3.9Z";
+const socials = [
+  { label: "email", href: "mailto:mihirs1410@gmail.com", d: mailPath },
+  { label: "github", href: "https://github.com/MihirSahu14", d: githubPath },
+  { label: "linkedin", href: "https://www.linkedin.com/in/msahu14/", d: linkedinPath },
 ];
 
 export default function Home() {
   return (
-    <SiteShell scene="scene-home" spriteKind="home">
-      <section className="pt-12 sm:pt-24">
-        <p className="pixel-eyebrow">Player One</p>
-        <h1 className="mt-4 text-4xl uppercase sm:text-6xl">Mihir Sahu</h1>
-        <p className="mt-4 text-xl text-[var(--accent-text)] sm:text-2xl">
-          AI Engineer · San Francisco
-        </p>
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">
-          I build LLM agents and the products around them: memory, human-approval loops,
-          evals and tooling. Latest:{" "}
-          <a className={inlineLink} href="https://intern-brain.vercel.app" target="_blank" rel="noreferrer">
-            Intern
+    <SiteShell home>
+      <h1>mihir sahu</h1>
+      <p className="tag">
+        <span className="typed">building ai agents and game worlds</span>
+      </p>
+      <p className="bio">
+        AI engineer in San Francisco. I build AI agents that do real work, like six games shipped in a day and a small
+        open model that beat Claude at 32x lower cost. On the side, I make games.
+      </p>
+
+      <RetroCanvas game="invaders" height={230} />
+      <p className="hint gamebar">
+        ← → space to play
+        <span className="keys" title="try it">
+          {konami.map((k, i) => (
+            <span className="key" key={i}>
+              {k}
+            </span>
+          ))}
+        </span>
+      </p>
+
+      <ul className="index">
+        {index.map((x) => (
+          <li key={x.href}>
+            <Link href={x.href}>
+              <span className="n">{x.n}</span>
+              <span className="t">{x.t}</span>
+              <span className="d">{x.d}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <div className="foot">
+        {socials.map((s) => (
+          <a key={s.label} href={s.href} target={s.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+            <svg className="ico" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d={s.d} />
+            </svg>
+            {s.label}
           </a>
-          , a community brain for AI agents, and{" "}
-          <a className={inlineLink} href="https://gamegold.vercel.app/" target="_blank" rel="noreferrer">
-            GameGold
-          </a>
-          , an AI game design platform. I also make games. UW-Madison CS + Data Science, 2026.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="#projects" className="pixel-button">
-            View Projects
-          </Link>
-          <a href={contactHref} className="pixel-nav">
-            Contact Me
-          </a>
-        </div>
-        <div className="mt-6 flex gap-3">
-          {socialIcons.map((icon) => (
-            <a
-              key={icon.label}
-              className="pixel-nav social-icon"
-              href={icon.href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={icon.label}
-              title={icon.label}
-            >
-              <svg viewBox={icon.viewBox} width="22" height="22" fill="currentColor" aria-hidden="true">
-                <path d={icon.path} />
-              </svg>
-            </a>
-          ))}
-        </div>
-      </section>
+        ))}
+        <span className="catwrap" title="pet me">
+          <span className="lbl">pet me →</span>
+          {/* eslint-disable-next-line @next/next/no-img-element -- animated gif, swapped by the eggs script */}
+          <img id="cat" src="/ok-cat.gif" alt="a cat giving a thumbs up" width={44} height={44} />
+        </span>
+      </div>
 
-      <Section id="experience" title="Experience" kicker="Campaign History">
-        <div className="grid gap-6">
-          {experienceItems.map((item) => (
-            <article key={`${item.org}-${item.title}`} className="info-card">
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                <h3 className="text-lg uppercase">
-                  {item.title} · <span className="text-[var(--accent-text)]">{item.org}</span>
-                </h3>
-                <span className="text-xs uppercase tracking-[0.2em] text-[var(--muted)]">
-                  {item.period} · {item.location}
-                </span>
-              </div>
-              <ul className="mt-3 space-y-2 text-base leading-7 text-[var(--muted)]">
-                {item.bullets.map((bullet) => (
-                  <li key={bullet}>+ {bullet}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
+      <div className="prompt" aria-live="polite">
+        <span className="user">visitor@mihirsahu:~$</span> <span className="typed2" />
+        <span className="cur" />
+        <div className="out">
+          type <b>help</b>, or just say hi.
         </div>
-      </Section>
-
-      <Section id="projects" title="Projects" kicker="Build Log">
-        <div className="grid gap-6 lg:grid-cols-2">
-          {featuredProjects.map((card) => (
-            <FeatureCard key={card.title} card={card} />
-          ))}
-        </div>
-      </Section>
-
-      <Section id="games" title="Games" kicker="Playable Work">
-        <div className="grid gap-6 lg:grid-cols-2">
-          {featuredGames.map((card) => (
-            <FeatureCard key={card.title} card={card} />
-          ))}
-        </div>
-      </Section>
-
-      <Section id="skills" title="Skills" kicker="Unlocked">
-        <dl className="grid gap-4 text-base leading-7">
-          {skillRows.map(([label, items]) => (
-            <div key={label} className="sm:flex sm:gap-4">
-              <dt className="w-32 shrink-0 uppercase text-[var(--accent-text)]">{label}</dt>
-              <dd className="text-[var(--muted)]">{items.join(", ")}</dd>
-            </div>
-          ))}
-        </dl>
-      </Section>
+      </div>
+      <HomeEggs />
     </SiteShell>
   );
 }

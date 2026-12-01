@@ -1,14 +1,3 @@
-export type NavItem = {
-  href: string;
-  label: string;
-};
-
-export type ExternalLink = {
-  label: string;
-  href: string;
-  value: string;
-};
-
 export type FeatureCard = {
   title: string;
   subtitle: string;
@@ -24,38 +13,6 @@ export type TimelineItem = {
   period: string;
   bullets: string[];
 };
-
-export const navItems: NavItem[] = [
-  { href: "/#experience", label: "Experience" },
-  { href: "/#projects", label: "Projects" },
-  { href: "/#games", label: "Games" },
-  { href: "/#skills", label: "Skills" },
-];
-
-export const resumeLink: ExternalLink = {
-  label: "Resume",
-  href: "/resume",
-  value: "Preview PDF",
-};
-
-export const socialLinks: ExternalLink[] = [
-  {
-    label: "Email",
-    href: "mailto:mihirs1410@gmail.com",
-    value: "mihirs1410@gmail.com",
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/msahu14",
-    value: "linkedin.com/in/msahu14",
-  },
-  {
-    label: "GitHub",
-    href: "https://github.com/MihirSahu14",
-    value: "github.com/MihirSahu14",
-  },
-  resumeLink,
-];
 
 export const featuredProjects: FeatureCard[] = [
   {
