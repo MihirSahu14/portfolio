@@ -70,8 +70,11 @@ export default function Home() {
         ))}
         <span className="catwrap" title="pet me">
           <span className="lbl">pet me →</span>
-          {/* eslint-disable-next-line @next/next/no-img-element -- animated gif, swapped by the eggs script */}
-          <img id="cat" src="/ok-cat.gif" alt="a cat giving a thumbs up" width={44} height={44} />
+          <span className="catbox">
+            {/* eslint-disable-next-line @next/next/no-img-element -- animated gif, swapped by the eggs script */}
+            <img id="cat" src="/ok-cat.gif" alt="a cat giving a thumbs up" width={44} height={44} />
+            <span className="lives" title="lives left">♥ 9</span>
+          </span>
         </span>
       </div>
 

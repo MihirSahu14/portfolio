@@ -31,7 +31,7 @@ function oiiaSound(){
 }
 
 function oiia(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ toast('the cat spun so hard it left. (8 lives left)'); return; }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ loseLife(); return; }
   if(document.querySelector('.stage')) return;
   const small=document.getElementById('cat'); if(!small) return;
   const T=OIIA_T, from=small.getBoundingClientRect();
@@ -103,7 +103,7 @@ function oiia(){
     if(done) return; done=true; stage.remove(); skip.remove(); if(credit) credit.remove(); removeEventListener('keydown',onKey); if(wrap) wrap.style.transform='';
     if(gainN){ gainN.gain.setTargetAtTime(0,actx.currentTime,.2); const n=srcNode; setTimeout(()=>{ try{ n&&n.stop(); }catch(e){} },1200); }
     if(ac) ac.close();
-    toast('the cat has 8 lives left.'); setTimeout(()=>{ small.style.visibility='visible'; },1500);
+    setTimeout(()=>{ small.style.visibility='visible'; },1500); loseLife();
   }
   const shakeBy=a=>{ if(wrap) wrap.style.transform=`translate(${(Math.random()-.5)*a}px,${(Math.random()-.5)*a}px)`; };
   // soft coloured light from the centre (no full-screen flashing)
@@ -226,8 +226,41 @@ function promptKey(e){
   ty.textContent=buf;
 }
 
+// lives: the cat starts with 9, each finale costs one (saved across visits); at 0 it crashes and respawns
+const LIVES_KEY='cat-lives', MAX_LIVES=9;
+function getLives(){ try{ const n=parseInt(localStorage.getItem(LIVES_KEY),10); return n>=0&&n<=MAX_LIVES?n:MAX_LIVES; }catch(e){ return MAX_LIVES; } }
+function setLives(n){ try{ localStorage.setItem(LIVES_KEY,String(n)); }catch(e){} paintLives(n); }
+function paintLives(n=getLives()){ const el=document.querySelector('.lives'); if(el){ el.textContent='♥ '+n; el.classList.toggle('low',n<=2); } }
+function loseLife(){
+  const n=getLives()-1;
+  if(n>0){ setLives(n); toast(n===1?'the cat has 1 life left. choose wisely.':`the cat has ${n} lives left.`); }
+  else { setLives(0); catPanic(); }
+}
+// out of lives: a fake kernel panic, then the cat respawns
+function catPanic(){
+  if(document.querySelector('.panic')) return;
+  const lines=[
+    '[  0.000] cat: lives remaining: 0',
+    '[  0.001] cat: fatal: too much oiia',
+    '[  0.002] kernel panic - not syncing: CAT_OUT_OF_LIVES',
+    '[  0.420] dumping fur to /dev/null ............ done',
+    '[  0.690] searching for a replacement cat ..... found 1',
+    '[  1.337] respawning cat (new game+) .......... ok',
+    '',
+    'cat 2.0 is online with 9 fresh lives. please pet responsibly.',
+  ];
+  const el=document.createElement('div'); el.className='panic'; el.setAttribute('role','alert');
+  const pre=document.createElement('pre'); const hint=document.createElement('p'); hint.className='panic-hint'; hint.textContent='press any key';
+  el.append(pre,hint); document.body.appendChild(el);
+  let i=0, ready=false;
+  const iv=setInterval(()=>{ pre.textContent+=(i?'\n':'')+lines[i]; if(++i>=lines.length){ clearInterval(iv); ready=true; setLives(MAX_LIVES); hint.style.visibility='visible'; } },520);
+  const close=()=>{ if(!ready) return; el.remove(); removeEventListener('keydown',close,true); toast('meow. (cat 2.0, 9 lives)'); };
+  el.addEventListener('click',close); addEventListener('keydown',close,true);
+}
+
 // call once on the home page; returns the cleanup
 export function installEggs() {
+  paintLives();
   document.addEventListener("click", onPet);
   addEventListener("keydown", onKey);
   kpos = 0; buf = "";

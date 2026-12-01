@@ -94,6 +94,12 @@ canvas.retro { display: block; width: 100%; image-rendering: pixelated; border: 
 .oiia-skip { top: 14px; }
 .oiia-credit { bottom: 14px; }
 .rain { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.catbox { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.lives { font-size: 11px; color: var(--hot); white-space: nowrap; }
+.lives.low { animation: blink 1s steps(1) infinite; }
+.panic { position: fixed; inset: 0; z-index: 130; background: #000; color: #e8e6e1; padding: 40px 24px; cursor: pointer; overflow: auto; }
+.panic pre { font: 13px/1.9 var(--body); white-space: pre-wrap; max-width: 760px; margin: 0 auto; }
+.panic-hint { visibility: hidden; max-width: 760px; margin: 24px auto 0; font-size: 11px; color: #8a8780; animation: blink 1s steps(1) infinite; }
 
 @media (max-width: 560px) {
   h1 { font-size: 34px; }
