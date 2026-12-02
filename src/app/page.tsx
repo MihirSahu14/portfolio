@@ -7,7 +7,7 @@ import { githubPath } from "@/data/site";
 const index = [
   { href: "/about", n: "i", t: "about", d: "who i am · skills" },
   { href: "/work", n: "ii", t: "work", d: "reel talk · allneurons · capital one" },
-  { href: "/projects", n: "iii", t: "projects", d: "intern · lvlup · gamegold" },
+  { href: "/projects", n: "iii", t: "projects", d: "lvlup · shopaholics · intern" },
   { href: "/games", n: "iv", t: "games", d: "haunt · veil · 6 in a day" },
   { href: "/resume", n: "v", t: "resume", d: "view · download" },
 ];

@@ -17,6 +17,30 @@ export type TimelineItem = {
 
 export const featuredProjects: FeatureCard[] = [
   {
+    title: "LvlUp",
+    when: "dec 2026 - present",
+    subtitle: "Expo, React Native, TypeScript, Claude API, WHOOP API, GitHub Actions",
+    description:
+      "A native iPhone app that turns my day into a game: habits are quests that pay XP toward levels and ranks E to S, tuned by simulation so rank S takes at least 3 months. Miss a day and I lose a privilege like Instagram; open a locked app anyway and an iOS Shortcuts automation bounces me back into LvlUp and takes 10 XP. Claude estimates calories from whatever I type, plans meals and groceries, and turns plain-words requests into rule changes applied only after I approve. Built on Windows with no Mac: GitHub Actions builds the app on a cloud Mac and tests the game rules on every push. Everything stays on the phone.",
+    code: "https://github.com/MihirSahu14/LvlUp",
+  },
+  {
+    title: "Shopaholics",
+    when: "nov 2026",
+    subtitle: "Python, Fireworks AI, Open LLMs, Hybrid Retrieval",
+    description:
+      "One of 6 teams picked to present, out of 70+, at the Fireworks AI Deploy hackathon (team of 3). Paste a product or a link and it returns every listing of that exact product in a catalog, with the evidence, or says it isn't there. A cheap open model on Fireworks inside our harness beat Claude Opus 5.5 on match F1 (0.863 vs 0.853) at 32x lower cost per lookup. I led data, evaluation and results: on 1,500 hard real-world queries, error analysis lifted the same model's F1 from 0.838 to 0.881.",
+    code: "https://github.com/MihirSahu14/Shopaholics",
+  },
+  {
+    title: "Playbench",
+    when: "oct 2026",
+    subtitle: "AI agent plugin, Python, Playwright",
+    description:
+      "A plugin for AI coding agents (Claude Code, Codex, Cursor, Copilot, Gemini CLI) that covers every game-dev loop: design, build, bot playtests on your real build, balance sweeps, iteration, human playtest logs and gated itch.io/Steam shipping. Bots catch crashes, softlocks and dead controls after every feature, and releases stay blocked until AI art is disclosed and you tick the gates.",
+    code: "https://github.com/MihirSahu14/playbench",
+  },
+  {
     title: "Intern",
     when: "aug 2026 - nov 2026",
     subtitle: "Next.js, TypeScript, Convex, Claude API, Composio, Slack API",
@@ -24,14 +48,6 @@ export const featuredProjects: FeatureCard[] = [
       "Community brain for AI agents. Agents draft emails and Slack messages that go out from the member's own Gmail or Slack after human approval; edits become facts the next agent reads first, and the community Slack, documents and GitHub repos feed a searchable archive. Deterministic by design: live-mode eval 15/28 → 28/28 with zero clarifying questions.",
     href: "https://intern-brain.vercel.app",
     code: "https://github.com/MihirSahu14/intern",
-  },
-  {
-    title: "LvlUp",
-    when: "dec 2026 - present",
-    subtitle: "Expo, React Native, TypeScript, Claude API, WHOOP API, GitHub Actions",
-    description:
-      "A native iPhone app that turns my day into a game: habits are quests that pay XP toward levels and ranks E to S, tuned by simulation so rank S takes at least 3 months. Miss a day and I lose a privilege like Instagram; open a locked app anyway and an iOS Shortcuts automation bounces me back into LvlUp and takes 10 XP. Claude estimates calories from whatever I type, plans meals and groceries, and turns plain-words requests into rule changes applied only after I approve. Built on Windows with no Mac: GitHub Actions builds the app on a cloud Mac and tests the game rules on every push. Everything stays on the phone.",
-    code: "https://github.com/MihirSahu14/LvlUp",
   },
   {
     title: "GameGold",
@@ -43,21 +59,16 @@ export const featuredProjects: FeatureCard[] = [
     code: "https://github.com/MihirSahu14/GameGold",
   },
   {
-    title: "Shopaholics",
-    subtitle: "Python, Fireworks AI, Open LLMs, Hybrid Retrieval",
+    title: "Fraud Detection Capstone",
+    when: "feb 2026 - may 2026",
+    code: "https://github.com/MihirSahu14/CapitalOneCapstone",
+    subtitle: "AWS Lambda, API Gateway, DynamoDB, Twilio",
     description:
-      "One of 6 teams picked to present, out of 70+, at the Fireworks AI Deploy hackathon (team of 3). Paste a product or a link and it returns every listing of that exact product in a catalog, with the evidence, or says it isn't there. A cheap open model on Fireworks inside our harness beat Claude Opus 5.5 on match F1 (0.863 vs 0.853) at 32x lower cost per lookup. I led data, evaluation and results: on 1,500 hard real-world queries, error analysis lifted the same model's F1 from 0.838 to 0.881.",
-    code: "https://github.com/MihirSahu14/Shopaholics",
-  },
-  {
-    title: "Playbench",
-    subtitle: "AI agent plugin, Python, Playwright",
-    description:
-      "A plugin for AI coding agents (Claude Code, Codex, Cursor, Copilot, Gemini CLI) that covers every game-dev loop: design, build, bot playtests on your real build, balance sweeps, iteration, human playtest logs and gated itch.io/Steam shipping. Bots catch crashes, softlocks and dead controls after every feature, and releases stay blocked until AI art is disclosed and you tick the gates.",
-    code: "https://github.com/MihirSahu14/playbench",
+      "An event-driven fraud scoring pipeline that evaluates transactions in real time and loops customer feedback back into the risk system.",
   },
   {
     title: "CryptoDash",
+    when: "dec 2025 - apr 2026",
     subtitle: "React, FastAPI, CoinGecko API",
     description:
       "A full-stack cryptocurrency dashboard with live market tracking, interactive candlestick charts, crypto news, wallet-based portfolio analysis, and AI-style insight features.",
@@ -65,25 +76,20 @@ export const featuredProjects: FeatureCard[] = [
     code: "https://github.com/MihirSahu14/CryptoDash",
   },
   {
+    title: "Ultrasound Guidance System",
+    when: "jun 2025 - feb 2026",
+    subtitle: "OpenCV, MediaPipe, OCR",
+    description:
+      "A real-time perception system that helps non-experts reproduce expert scanning behavior with more consistency and less operator error.",
+  },
+  {
     title: "NOMinate",
+    when: "nov 2024",
     href: "https://nominate-web.onrender.com",
     code: "https://github.com/ishitakapoor7/NOMinate-cheesehacks",
     subtitle: "Flask, OpenAI API, MongoDB",
     description:
       "A recommendation system for meals that adapts to user feedback, balances dietary constraints, and supports both takeout and home-cooking decisions.",
-  },
-  {
-    title: "Fraud Detection Capstone",
-    code: "https://github.com/MihirSahu14/CapitalOneCapstone",
-    subtitle: "AWS Lambda, API Gateway, DynamoDB, Twilio",
-    description:
-      "An event-driven fraud scoring pipeline that evaluates transactions in real time and loops customer feedback back into the risk system.",
-  },
-  {
-    title: "Ultrasound Guidance System",
-    subtitle: "OpenCV, MediaPipe, OCR",
-    description:
-      "A real-time perception system that helps non-experts reproduce expert scanning behavior with more consistency and less operator error.",
   },
 ];
 
