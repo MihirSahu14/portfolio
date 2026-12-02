@@ -24,6 +24,13 @@ export const featuredProjects: FeatureCard[] = [
     code: "https://github.com/MihirSahu14/intern",
   },
   {
+    title: "LvlUp",
+    subtitle: "Expo, React Native, TypeScript, Claude API, WHOOP API, GitHub Actions",
+    description:
+      "A native iPhone app that turns my day into a game: habits are quests that pay XP toward levels and ranks E to S, tuned by simulation so rank S takes at least 3 months. Miss a day and I lose a privilege like Instagram; open a locked app anyway and an iOS Shortcuts automation bounces me back into LvlUp and takes 10 XP. Claude estimates calories from whatever I type, plans meals and groceries, and turns plain-words requests into rule changes applied only after I approve. Built on Windows with no Mac: GitHub Actions builds the app on a cloud Mac and tests the game rules on every push. Everything stays on the phone.",
+    code: "https://github.com/MihirSahu14/LvlUp",
+  },
+  {
     title: "GameGold",
     subtitle: "Next.js 16, FastAPI, LiteLLM, MongoDB, Unity (C#)",
     description:
