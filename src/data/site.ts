@@ -4,6 +4,7 @@ export type FeatureCard = {
   description: string;
   href?: string;
   code?: string;
+  when?: string;
 };
 
 export type TimelineItem = {
@@ -17,6 +18,7 @@ export type TimelineItem = {
 export const featuredProjects: FeatureCard[] = [
   {
     title: "Intern",
+    when: "aug 2026 - nov 2026",
     subtitle: "Next.js, TypeScript, Convex, Claude API, Composio, Slack API",
     description:
       "Community brain for AI agents. Agents draft emails and Slack messages that go out from the member's own Gmail or Slack after human approval; edits become facts the next agent reads first, and the community Slack, documents and GitHub repos feed a searchable archive. Deterministic by design: live-mode eval 15/28 → 28/28 with zero clarifying questions.",
@@ -25,6 +27,7 @@ export const featuredProjects: FeatureCard[] = [
   },
   {
     title: "LvlUp",
+    when: "dec 2026 - present",
     subtitle: "Expo, React Native, TypeScript, Claude API, WHOOP API, GitHub Actions",
     description:
       "A native iPhone app that turns my day into a game: habits are quests that pay XP toward levels and ranks E to S, tuned by simulation so rank S takes at least 3 months. Miss a day and I lose a privilege like Instagram; open a locked app anyway and an iOS Shortcuts automation bounces me back into LvlUp and takes 10 XP. Claude estimates calories from whatever I type, plans meals and groceries, and turns plain-words requests into rule changes applied only after I approve. Built on Windows with no Mac: GitHub Actions builds the app on a cloud Mac and tests the game rules on every push. Everything stays on the phone.",
@@ -32,6 +35,7 @@ export const featuredProjects: FeatureCard[] = [
   },
   {
     title: "GameGold",
+    when: "may 2026 - nov 2026",
     subtitle: "Next.js 16, FastAPI, LiteLLM, MongoDB, Unity (C#)",
     description:
       "AI game design platform that takes a game through 5 evidence-gated stages, from pitch to ship. Built and published 6 games in 6 genres to itch.io in one day, each built in Unity and playtested by AI agents. A C# MCP bridge inside the Unity Editor lets the browser create scenes, GameObjects, scripts and sprites, enter Play mode, build for WebGL and publish to itch.io; AI agents then playtest the real build from screenshots alone.",

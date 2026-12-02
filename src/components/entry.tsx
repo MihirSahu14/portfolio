@@ -6,6 +6,7 @@ export function Entry({ p }: { p: FeatureCard }) {
     <div className="row">
       <div className="h">
         <span className="t">{p.title}</span>
+        {p.when && <span className="when">{p.when}</span>}
       </div>
       <div className="sub">{p.subtitle}</div>
       <p>{p.description}</p>
