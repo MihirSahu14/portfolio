@@ -11,16 +11,13 @@ export const taps: string[] = [];
 // set by the Konami code on the home page
 export const cheats = { infinite: false };
 
-// matrix rain drawn behind a game: dim falling glyph columns with a bright head
-const GLYPHS='ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ01<>{}=+*';
-function rain(c,W,H,fs=12,bright=1,trail=10,speed=1){
-  const cols=Math.ceil(W/fs), d=Array.from({length:cols},()=>({y:Math.random()*H*1.5, v:(.4+Math.random()*1.1)*speed}));
-  return ()=>{ c.font=fs+'px monospace'; const g=css('--mx'), g3=css(bright>1?'--mx2':'--mx3'); // brighter rain gets a visible trail
-    d.forEach((col,i)=>{ col.y+=col.v; if(col.y-fs*trail>H){ col.y=-Math.random()*H*.3; col.v=(.4+Math.random()*1.1)*speed; }
-      for(let k=0;k<trail;k++){ const y=col.y-k*fs; if(y<0||y>H+fs) continue;
-        c.globalAlpha=Math.min(1,(k?Math.max(0,.2-k*.2/trail):.35)*bright); c.fillStyle=k?g3:g;
-        c.fillText(GLYPHS[(i*7+k*13+((col.y/fs)|0))%GLYPHS.length],i*fs,y); } });
-    c.globalAlpha=1; };
+// background for the games: a few dim dev/game tokens drifting down (my world, not the Matrix)
+const TOKENS=['+10 XP','git push','ship it','200 OK','✓ tests','lvl up','</>','=>','{ }','♥','merge','deploy','agent','+1 HP','commit','npm test'];
+function drift(c,W,H,n=Math.max(4,Math.round(W/90))){
+  const t=()=>({s:TOKENS[Math.random()*TOKENS.length|0], x:Math.random()*(W-60), y:-Math.random()*H, v:.15+Math.random()*.25, a:.12+Math.random()*.14});
+  const d=Array.from({length:n},()=>{ const o=t(); o.y=Math.random()*H; return o; });
+  return ()=>{ c.font='10px '+css('--body'); c.fillStyle=css('--mx2');
+    d.forEach((o,i)=>{ o.y+=o.v; if(o.y>H+10) d[i]=t(); c.globalAlpha=o.a; c.fillText(o.s,o.x,o.y); }); c.globalAlpha=1; };
 }
 
 const S=8;
@@ -47,7 +44,7 @@ export const games={
       const g=W/(ICONS.length+1); ICONS.forEach((ic,i)=>put(Math.round(g*(i+1)-20),ic)); // dog, gamepad, heart, robot
       return {wave,score,lives,fleet,fx:(W-11*28)/2,fy:30,dir:1,frame:0,stepT:0,bullets:[],bombs:[],parts:[],bunkers,ship:{x:W/2,dead:0},ufo:null,ufoT:300,flash:null,bombT:30};
     }
-    function reset(){ size(); st=newWave(1,0,3); drawRain=rain(c,W,H); }
+    function reset(){ size(); st=newWave(1,0,3); drawRain=drift(c,W,H); }
     const pos=a=>({x:st.fx+a.col*28+(a.type==='squid'?6:a.type==='crab'?3:2), y:st.fy+a.row*20});
     const boom=(x,y,col,n=18)=>{ for(let i=0;i<n;i++){ const ang=Math.random()*Math.PI*2, sp=Math.random()*2.6+.6; st.parts.push({x,y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,life:1,col}); } };
     const colOf=t=>t==='squid'?css('--mx'):t==='crab'?css('--mx2'):css('--fg');
@@ -125,7 +122,7 @@ export const games={
     const place=()=>{do{food={x:Math.random()*W|0,y:Math.random()*H|0}}while(sn.some(s=>s.x===food.x&&s.y===food.y))};
     const reset=()=>{sn=[{x:5,y:5},{x:4,y:5},{x:3,y:5}];dir={x:1,y:0};place();human=false};
     reset();
-    const drawRain=rain(c,LW,LH,10);
+    const drawRain=drift(c,LW,LH);
     return {ms:70, tick:()=>{ const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
       // one turn per step: applying two quick turns in the same step could reverse the snake into itself
       while(taps.length){ const k=taps.shift(); if(!m[k]) continue; human=true; const [x,y]=m[k]; if(x===-dir.x&&y===-dir.y || (x===dir.x&&y===dir.y)) continue; dir={x,y}; break; }
@@ -135,7 +132,7 @@ export const games={
 
   // projects page: breakout that plays itself; ← → takes the paddle until game over
   breakout(cv){ const dpr=window.devicePixelRatio||1, r=cv.getBoundingClientRect(), W=Math.round(r.width)||640, H=150; cv.width=W*dpr; cv.height=H*dpr; const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0);
-    const drawRain=rain(c,W,H,10), COLS=10, ROWS=4, BW=(W-20)/COLS, PW=64;
+    const drawRain=drift(c,W,H), COLS=10, ROWS=4, BW=(W-20)/COLS, PW=64;
     let bricks,ball,px,lives,score=0,level=1,human=false;
     const wall=()=>{ bricks=[]; for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++) bricks.push({x:10+x*BW,y:24+y*10,row:y,alive:true}); };
     const serve=()=>{ ball={x:W/2,y:H-30,vx:(Math.random()<.5?-1:1)*2.2,vy:-2.6-level*.2}; };
@@ -159,19 +156,26 @@ export const games={
       c.fillStyle=css('--mx'); c.fillRect(px,H-12,PW,4); c.fillStyle=css('--fg'); c.fillRect(ball.x-2,ball.y-2,4,4);
       c.font='11px '+css('--body'); c.fillStyle=css('--muted'); c.fillText('SCORE '+String(score).padStart(4,'0'),10,14); c.fillText(human?'PILOT: YOU':'PILOT: AUTO',W/2-36,14); c.fillText('♥'.repeat(lives),W-40,14); }}; },
 
-  // work page: matrix rain; the places I've worked decode out of it one at a time
-  matrix(cv){ const dpr=window.devicePixelRatio||1, r=cv.getBoundingClientRect(), W=Math.round(r.width)||640, H=140; cv.width=W*dpr; cv.height=H*dpr; const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0);
-    const drawRain=rain(c,W,H,12,2.6,16,1.6), WORDS=['REEL TALK','ALLNEURONS','CAPITAL ONE','UW GAME LAB','SPROCKET LAB','AIMITARI','AIRO DIGITAL LABS'];
-    let wi=0, word=null;
-    const next=()=>{ const t=WORDS[wi++%WORDS.length]; c.font='bold 18px '+css('--body'); const w=c.measureText(t).width; word={t,x:20+Math.random()*Math.max(1,W-w-40),y:40+Math.random()*(H-60),f:0}; };
-    next();
-    return {ms:0, tick:()=>{ c.fillStyle=css('--bg'); c.fillRect(0,0,W,H); drawRain();
-      const w=word; w.f++; const n=w.t.length, solved=Math.min(n,w.f/4);
-      const txt=[...w.t].map((ch,i)=>i<solved||ch===' '?ch:GLYPHS[(Math.random()*GLYPHS.length)|0]).join('');
-      c.font='bold 18px '+css('--body'); c.globalAlpha=w.f>n*4+110?Math.max(0,1-(w.f-n*4-110)/30):1;
-      c.fillStyle=css('--bg'); c.fillRect(w.x-6,w.y-18,c.measureText(w.t).width+12,26);
-      c.fillStyle=css('--mx'); c.fillText(txt,w.x,w.y); c.globalAlpha=1;
-      if(w.f>n*4+140) next(); }}; },
+  // work page: career as a git graph; commits land oldest to newest, labels type out, then it loops
+  gitlog(cv){ const dpr=window.devicePixelRatio||1, r=cv.getBoundingClientRect(), W=Math.round(r.width)||640, H=140; cv.width=W*dpr; cv.height=H*dpr; const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0);
+    const C=[['airo','2024'],['aimitari','2025'],['sprocket lab','2025'],['uw game lab','2026'],['capital one','2026'],['allneurons','2026'],['reel talk','now']];
+    const x0=24, gap=(W-48)/(C.length-1), y=H/2+6, PER=34, narrow=W<520; let f=0;
+    // labels alternate above/below; on phones they also stagger to a third row and drop the year so they don't collide
+    const tier=i=>narrow?[-14,24,-30][i%3]:(i%2?24:-16);
+    return {ms:0, tick:()=>{ f++; const shown=Math.min(C.length, f/PER), end=C.length*PER+200;
+      c.fillStyle=css('--bg'); c.fillRect(0,0,W,H); c.font=(narrow?'10px ':'11px ')+css('--body');
+      c.fillStyle=css('--muted'); c.fillText('$ git log --graph career',10,16);
+      // trunk grows toward the newest commit
+      const head=x0+Math.max(0,shown-1)*gap; c.fillStyle=css('--line'); c.fillRect(x0,y-1,W-48,2); c.fillStyle=css('--mx2'); c.fillRect(x0,y-1,head-x0,2);
+      C.forEach(([name,yr],i)=>{ if(i>=shown) return; const x=x0+i*gap, ty=tier(i), up=ty<0, last=i===C.length-1, full=narrow?name:name+' '+yr;
+        c.fillStyle=last?css('--accent'):css('--fg'); c.beginPath(); c.arc(x,y,last?5:3.5,0,Math.PI*2); c.fill();
+        const k=Math.min(1,(f-i*PER)/PER), label=full.slice(0,Math.ceil(full.length*k));
+        const w=c.measureText(full).width, lx=Math.max(4,Math.min(W-w-4,x-w/2)), ly=y+ty;
+        c.fillStyle=css('--line'); if(up) c.fillRect(x,ly+3,1,y-ly-7); else c.fillRect(x,y+6,1,ly-y-16);
+        c.fillStyle=last?css('--accent'):css('--muted'); c.fillText(label,lx,ly);
+        if(k<1){ c.fillStyle=css('--accent'); c.fillRect(lx+c.measureText(label).width+1,ly-9,6,11); } });
+      if(!narrow&&shown>=C.length&&f%60<30){ c.fillStyle=css('--accent'); c.fillText('HEAD →',Math.max(4,x0+(C.length-1)*gap-54),y+(C.length%2?-30:38)); }
+      if(f>end) f=0; }}; },
 
   term(cv){ const r=cv.getBoundingClientRect(), dpr=window.devicePixelRatio||1, LW=r.width||640, LH=150; cv.width=LW*dpr; cv.height=LH*dpr; const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0);
     const lines=['$ whoami','mihir sahu','$ cat role.txt','ai engineer @ reel talk · building agents and game worlds','$ ls ~/projects','intern  gamegold  shopaholics  playbench  haunt'];

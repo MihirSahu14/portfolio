@@ -9,8 +9,8 @@ export default function Work() {
   return (
     <SiteShell>
       <h1 className="page">work</h1>
-      <RetroCanvas game="matrix" height={140} />
-      <p className="hint">wake up, neo. the résumé has you.</p>
+      <RetroCanvas game="gitlog" height={140} />
+      <p className="hint">seven commits so far. HEAD is at reel talk.</p>
       {experienceItems.map((e) => (
         <div className="row" key={e.org + e.period}>
           <div className="h">

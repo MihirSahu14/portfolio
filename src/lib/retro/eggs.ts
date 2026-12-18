@@ -198,7 +198,7 @@ function invaderRain(){
   cv.width=innerWidth*dpr; cv.height=innerHeight*dpr; cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px'; document.body.appendChild(cv);
   const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0);
   const SH=["00100000100","00010001000","00111111100","01101110110","11111111111","10111111101","10100000101","00011011000"];
-  const cols=[css('--mx'),css('--mx2'),css('--mx'),css('--fg')];
+  const cols=[css('--accent'),css('--pix'),css('--cool'),css('--hot')];
   const drops=Array.from({length:46},()=>({x:Math.random()*innerWidth,y:-Math.random()*innerHeight,v:2+Math.random()*4,s:2+Math.random()*3|0,c:cols[Math.random()*4|0]}));
   const t0=performance.now();
   (function f(now){ c.clearRect(0,0,innerWidth,innerHeight);
