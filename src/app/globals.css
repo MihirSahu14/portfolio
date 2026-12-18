@@ -2,15 +2,15 @@
 
 :root {
   --bg: #0d0d0d; --fg: #e8e6e1; --muted: #8a8780; --line: #262626;
-  --accent: #6fd08f; --pix: #7ee787; --hot: #ff7b72; --cool: #79c0ff;
-  --mx: #5cc985; --mx2: #3f8f5f; --mx3: #1d3a29; /* matrix greens: games + reveal animation */
+  --accent: #3ff07f; --pix: #7ee787; --hot: #ff7b72; --cool: #79c0ff;
+  --mx: #3ff07f; --mx2: #22b45c; --mx3: #1f4a30; /* matrix greens: games + reveal animation */
   --body: var(--font-mono), ui-monospace, monospace; /* canvas text reads this too */
   color-scheme: dark;
 }
 [data-theme="light"] {
   --bg: #f6f3ec; --fg: #141414; --muted: #55524b; --line: #cfc8b8;
-  --accent: #1d7a43; --pix: #17692e; --hot: #b3261e; --cool: #1550b8;
-  --mx: #1d7a43; --mx2: #4f8a64; --mx3: #cfe0d4;
+  --accent: #11803a; --pix: #17692e; --hot: #b3261e; --cool: #1550b8;
+  --mx: #11803a; --mx2: #2e9a55; --mx3: #cfe0d4;
   color-scheme: light;
 }
 

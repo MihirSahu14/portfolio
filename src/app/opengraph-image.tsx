@@ -23,7 +23,7 @@ export default function Image() {
       >
         <div style={{ fontSize: 28, color: "#8a8780" }}>~/mihir</div>
         <div style={{ fontSize: 112, marginTop: 24 }}>mihir sahu</div>
-        <div style={{ fontSize: 44, marginTop: 16, color: "#6fd08f" }}>building ai agents and game worlds</div>
+        <div style={{ fontSize: 44, marginTop: 16, color: "#3ff07f" }}>building ai agents and game worlds</div>
         <div style={{ fontSize: 30, marginTop: 40, color: "#8a8780" }}>
           AI engineer · San Francisco
         </div>
