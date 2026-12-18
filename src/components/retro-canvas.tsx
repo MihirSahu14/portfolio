@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { games, keys, taps } from "@/lib/retro/games";
 
-type Game = "invaders" | "snake" | "term";
+type Game = "invaders" | "snake" | "term" | "breakout" | "matrix";
 const GAME_KEYS = [" ", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"];
 
 // A self-playing canvas game. Runs only while on screen, never under reduced motion;

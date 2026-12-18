@@ -13,12 +13,12 @@ export const cheats = { infinite: false };
 
 // matrix rain drawn behind a game: dim falling glyph columns with a bright head
 const GLYPHS='ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ01<>{}=+*';
-function rain(c,W,H,fs=12){
-  const cols=Math.ceil(W/fs), d=Array.from({length:cols},()=>({y:Math.random()*H, v:.4+Math.random()*1.1, g:[]}));
-  return ()=>{ c.font=fs+'px monospace'; const g=css('--mx'), g3=css('--mx3');
-    d.forEach((col,i)=>{ col.y+=col.v; if(col.y-fs*10>H){ col.y=-Math.random()*H*.5; col.v=.4+Math.random()*1.1; }
-      for(let k=0;k<10;k++){ const y=col.y-k*fs; if(y<0||y>H+fs) continue;
-        c.globalAlpha=k?Math.max(0,.2-k*.02):.35; c.fillStyle=k?g3:g;
+function rain(c,W,H,fs=12,bright=1,trail=10,speed=1){
+  const cols=Math.ceil(W/fs), d=Array.from({length:cols},()=>({y:Math.random()*H*1.5, v:(.4+Math.random()*1.1)*speed}));
+  return ()=>{ c.font=fs+'px monospace'; const g=css('--mx'), g3=css(bright>1?'--mx2':'--mx3'); // brighter rain gets a visible trail
+    d.forEach((col,i)=>{ col.y+=col.v; if(col.y-fs*trail>H){ col.y=-Math.random()*H*.3; col.v=(.4+Math.random()*1.1)*speed; }
+      for(let k=0;k<trail;k++){ const y=col.y-k*fs; if(y<0||y>H+fs) continue;
+        c.globalAlpha=Math.min(1,(k?Math.max(0,.2-k*.2/trail):.35)*bright); c.fillStyle=k?g3:g;
         c.fillText(GLYPHS[(i*7+k*13+((col.y/fs)|0))%GLYPHS.length],i*fs,y); } });
     c.globalAlpha=1; };
 }
@@ -132,6 +132,46 @@ export const games={
       const h=sn[0]; if(!human){ const o=[[1,0],[-1,0],[0,1],[0,-1]].map(([x,y])=>({x,y})).filter(d=>!(d.x===-dir.x&&d.y===-dir.y)&&safe(h.x+d.x,h.y+d.y)); if(o.length){o.sort((a,b)=>Math.abs(h.x+a.x-food.x)+Math.abs(h.y+a.y-food.y)-Math.abs(h.x+b.x-food.x)-Math.abs(h.y+b.y-food.y)); dir=o[0];} }
       const n={x:h.x+dir.x,y:h.y+dir.y}; if(!safe(n.x,n.y)) return reset(); sn.unshift(n); if(n.x===food.x&&n.y===food.y) place(); else sn.pop();
       c.fillStyle=css('--bg'); c.fillRect(0,0,LW,LH); drawRain(); c.fillStyle=css('--fg'); c.fillRect(food.x*S+1,food.y*S+1,S-2,S-2); sn.forEach((s,i)=>{ c.fillStyle=i?css('--mx2'):css('--mx'); c.fillRect(s.x*S+1,s.y*S+1,S-2,S-2); }); }}; },
+
+  // projects page: breakout that plays itself; ← → takes the paddle until game over
+  breakout(cv){ const dpr=window.devicePixelRatio||1, r=cv.getBoundingClientRect(), W=Math.round(r.width)||640, H=150; cv.width=W*dpr; cv.height=H*dpr; const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0);
+    const drawRain=rain(c,W,H,10), COLS=10, ROWS=4, BW=(W-20)/COLS, PW=64;
+    let bricks,ball,px,lives,score=0,level=1,human=false;
+    const wall=()=>{ bricks=[]; for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++) bricks.push({x:10+x*BW,y:24+y*10,row:y,alive:true}); };
+    const serve=()=>{ ball={x:W/2,y:H-30,vx:(Math.random()<.5?-1:1)*2.2,vy:-2.6-level*.2}; };
+    const reset=()=>{ wall(); lives=3; score=0; level=1; px=W/2-PW/2; human=false; serve(); };
+    reset();
+    return {ms:0, tick:()=>{
+      while(taps.length){ const k=taps.shift(); if(k==='ArrowLeft'||k==='ArrowRight') human=true; }
+      if(human) px+=((keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0))*5;
+      else { const t=ball.x-PW/2+Math.sin(ball.y/20)*14; px+=Math.max(-3.4,Math.min(3.4,t-px)); }
+      px=Math.max(0,Math.min(W-PW,px));
+      ball.x+=ball.vx; ball.y+=ball.vy;
+      if(ball.x<3||ball.x>W-3){ ball.vx*=-1; ball.x=Math.max(3,Math.min(W-3,ball.x)); }
+      if(ball.y<3){ ball.vy=Math.abs(ball.vy); }
+      if(ball.vy>0&&ball.y>=H-14&&ball.y<=H-8&&ball.x>=px-3&&ball.x<=px+PW+3){ const h=(ball.x-(px+PW/2))/(PW/2); ball.vx=h*3.4; ball.vy=-Math.abs(ball.vy); }
+      if(ball.y>H+6){ if(--lives<=0) reset(); else serve(); }
+      for(const b of bricks){ if(b.alive&&ball.x>b.x&&ball.x<b.x+BW-2&&ball.y>b.y&&ball.y<b.y+8){ b.alive=false; ball.vy*=-1; score+=10*(ROWS-b.row); break; } }
+      if(!bricks.some(b=>b.alive)){ level++; wall(); serve(); }
+      c.fillStyle=css('--bg'); c.fillRect(0,0,W,H); drawRain();
+      const rowCol=[css('--mx'),css('--mx2'),css('--fg'),css('--muted')];
+      bricks.forEach(b=>{ if(!b.alive) return; c.fillStyle=rowCol[b.row]; c.fillRect(b.x,b.y,BW-2,8); });
+      c.fillStyle=css('--mx'); c.fillRect(px,H-12,PW,4); c.fillStyle=css('--fg'); c.fillRect(ball.x-2,ball.y-2,4,4);
+      c.font='11px '+css('--body'); c.fillStyle=css('--muted'); c.fillText('SCORE '+String(score).padStart(4,'0'),10,14); c.fillText(human?'PILOT: YOU':'PILOT: AUTO',W/2-36,14); c.fillText('♥'.repeat(lives),W-40,14); }}; },
+
+  // work page: matrix rain; the places I've worked decode out of it one at a time
+  matrix(cv){ const dpr=window.devicePixelRatio||1, r=cv.getBoundingClientRect(), W=Math.round(r.width)||640, H=140; cv.width=W*dpr; cv.height=H*dpr; const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0);
+    const drawRain=rain(c,W,H,12,2.6,16,1.6), WORDS=['REEL TALK','ALLNEURONS','CAPITAL ONE','UW GAME LAB','SPROCKET LAB','AIMITARI','AIRO DIGITAL LABS'];
+    let wi=0, word=null;
+    const next=()=>{ const t=WORDS[wi++%WORDS.length]; c.font='bold 18px '+css('--body'); const w=c.measureText(t).width; word={t,x:20+Math.random()*Math.max(1,W-w-40),y:40+Math.random()*(H-60),f:0}; };
+    next();
+    return {ms:0, tick:()=>{ c.fillStyle=css('--bg'); c.fillRect(0,0,W,H); drawRain();
+      const w=word; w.f++; const n=w.t.length, solved=Math.min(n,w.f/4);
+      const txt=[...w.t].map((ch,i)=>i<solved||ch===' '?ch:GLYPHS[(Math.random()*GLYPHS.length)|0]).join('');
+      c.font='bold 18px '+css('--body'); c.globalAlpha=w.f>n*4+110?Math.max(0,1-(w.f-n*4-110)/30):1;
+      c.fillStyle=css('--bg'); c.fillRect(w.x-6,w.y-18,c.measureText(w.t).width+12,26);
+      c.fillStyle=css('--mx'); c.fillText(txt,w.x,w.y); c.globalAlpha=1;
+      if(w.f>n*4+140) next(); }}; },
 
   term(cv){ const r=cv.getBoundingClientRect(), dpr=window.devicePixelRatio||1, LW=r.width||640, LH=150; cv.width=LW*dpr; cv.height=LH*dpr; const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0);
     const lines=['$ whoami','mihir sahu','$ cat role.txt','ai engineer @ reel talk · building agents and game worlds','$ ls ~/projects','intern  gamegold  shopaholics  playbench  haunt'];

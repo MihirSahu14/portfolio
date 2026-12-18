@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RetroCanvas } from "@/components/retro-canvas";
 import { SiteShell } from "@/components/site-shell";
 import { experienceItems } from "@/data/site";
 
@@ -8,6 +9,8 @@ export default function Work() {
   return (
     <SiteShell>
       <h1 className="page">work</h1>
+      <RetroCanvas game="matrix" height={140} />
+      <p className="hint">wake up, neo. the résumé has you.</p>
       {experienceItems.map((e) => (
         <div className="row" key={e.org + e.period}>
           <div className="h">
