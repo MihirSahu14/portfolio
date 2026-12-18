@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { games, keys } from "@/lib/retro/games";
+import { games, keys, taps } from "@/lib/retro/games";
 
 type Game = "invaders" | "snake" | "term";
 const GAME_KEYS = [" ", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"];
@@ -48,7 +48,10 @@ export function RetroCanvas({ game, height }: { game: Game; height: number }) {
     const down = (e: KeyboardEvent) => {
       if (typing(e) || !visible) return;
       keys[e.key] = true;
-      if (GAME_KEYS.includes(e.key)) e.preventDefault();
+      if (GAME_KEYS.includes(e.key)) {
+        e.preventDefault();
+        if (!e.repeat && taps.length < 4) taps.push(e.key);
+      }
     };
     const up = (e: KeyboardEvent) => {
       keys[e.key] = false;
@@ -63,6 +66,7 @@ export function RetroCanvas({ game, height }: { game: Game; height: number }) {
       removeEventListener("keydown", down);
       removeEventListener("keyup", up);
       for (const k of GAME_KEYS) keys[k] = false;
+      taps.length = 0;
     };
   }, [game]);
 
