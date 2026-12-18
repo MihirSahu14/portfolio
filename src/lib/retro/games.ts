@@ -18,7 +18,7 @@ function rain(c,W,H,fs=12){
   return ()=>{ c.font=fs+'px monospace'; const g=css('--mx'), g3=css('--mx3');
     d.forEach((col,i)=>{ col.y+=col.v; if(col.y-fs*10>H){ col.y=-Math.random()*H*.5; col.v=.4+Math.random()*1.1; }
       for(let k=0;k<10;k++){ const y=col.y-k*fs; if(y<0||y>H+fs) continue;
-        c.globalAlpha=k?Math.max(0,.32-k*.03):.6; c.fillStyle=k?g3:g;
+        c.globalAlpha=k?Math.max(0,.2-k*.02):.35; c.fillStyle=k?g3:g;
         c.fillText(GLYPHS[(i*7+k*13+((col.y/fs)|0))%GLYPHS.length],i*fs,y); } });
     c.globalAlpha=1; };
 }
@@ -50,7 +50,7 @@ export const games={
     function reset(){ size(); st=newWave(1,0,3); drawRain=rain(c,W,H); }
     const pos=a=>({x:st.fx+a.col*28+(a.type==='squid'?6:a.type==='crab'?3:2), y:st.fy+a.row*20});
     const boom=(x,y,col,n=18)=>{ for(let i=0;i<n;i++){ const ang=Math.random()*Math.PI*2, sp=Math.random()*2.6+.6; st.parts.push({x,y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,life:1,col}); } };
-    const colOf=t=>t==='squid'?css('--mx'):t==='crab'?css('--mx2'):css('--mx');
+    const colOf=t=>t==='squid'?css('--mx'):t==='crab'?css('--mx2'):css('--fg');
     reset(); addEventListener('resize',reset);
     function tick(){
       const s=st, alive=s.fleet.filter(a=>a.alive);
@@ -89,7 +89,7 @@ export const games={
       s.bullets=s.bullets.filter(b=>{
         if(b.y<0) return false;
         for(const a of alive){ if(!a.alive) continue; const p=pos(a); const py=p.y+14; if(b.x>=p.x-2&&b.x<=p.x+24&&b.y>=py&&b.y<=py+16){ a.alive=false; boom(p.x+11,py+8,colOf(a.type)); s.score+=a.type==='squid'?30:a.type==='crab'?20:10; return false; } }
-        if(s.ufo&&b.x>=s.ufo.x&&b.x<=s.ufo.x+32&&b.y<=36&&b.y>=20){ boom(s.ufo.x+16,28,css('--hot'),40); s.flash={txt:'+'+PROJ[Math.random()*PROJ.length|0],x:Math.max(8,Math.min(W-120,s.ufo.x)),y:44,t:70}; s.score+=300; s.ufo=null; return false; }
+        if(s.ufo&&b.x>=s.ufo.x&&b.x<=s.ufo.x+32&&b.y<=36&&b.y>=20){ boom(s.ufo.x+16,28,css('--accent'),40); s.flash={txt:'+'+PROJ[Math.random()*PROJ.length|0],x:Math.max(8,Math.min(W-120,s.ufo.x)),y:44,t:70}; s.score+=300; s.ufo=null; return false; }
         if(hitBunker(b,3)) return false;
         return true; });
       s.bombs=s.bombs.filter(b=>{
@@ -102,11 +102,11 @@ export const games={
       hi=Math.max(hi,s.score);
       // draw
       c.shadowBlur=0; c.fillStyle=css('--bg'); c.fillRect(0,0,W,H); drawRain();
-      c.font='11px '+css('--body'); c.fillStyle=css('--mx2');
+      c.font='11px '+css('--body'); c.fillStyle=css('--muted');
       c.fillText((W<480?'BUGS ':'BUGS SQUASHED ')+String(s.score).padStart(5,'0'),10,14); c.fillText('HI '+String(hi).padStart(5,'0'),W/2-30,14); c.fillText('BUILD v0.'+s.wave,W-84,14); c.fillText(human?'PILOT: YOU':'PILOT: AUTO',10,H-10);
-      if(s.ufo) spr(SP.ufo,s.ufo.x,22,css('--hot'));
+      if(s.ufo) spr(SP.ufo,s.ufo.x,22,css('--accent'));
       s.fleet.forEach(a=>{ if(!a.alive) return; const p=pos(a); spr(SP[a.type][s.frame],p.x,p.y+14,colOf(a.type)); });
-      c.shadowBlur=0; c.fillStyle=css('--mx2'); s.bunkers.forEach(k=>{ if(k.alive) c.fillRect(k.x,k.y,2,2); });
+      c.shadowBlur=0; c.fillStyle=css('--muted'); s.bunkers.forEach(k=>{ if(k.alive) c.fillRect(k.x,k.y,2,2); });
       s.bullets.forEach(b=>{ glow(css('--fg')); c.fillStyle=css('--fg'); c.fillRect(b.x,b.y,2,8); });
       s.bombs.forEach(b=>{ glow(css('--hot')); c.fillStyle=css('--hot'); const z=(b.t>>2)%2; c.fillRect(b.x+(z?0:2),b.y,2,3); c.fillRect(b.x+(z?2:0),b.y+3,2,3); c.fillRect(b.x+(z?0:2),b.y+6,2,3); });
       if(sh.dead===0) spr(SP.ship,sh.x,shipY,css('--mx'));
